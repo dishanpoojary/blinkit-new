@@ -1,0 +1,32 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const router = require("./routers/userRouter");
+const adminRouter = require("./routers/adminRouter");
+
+const username = encodeURIComponent("24ca0033dishan_db_user");
+const password = encodeURIComponent("PHezeEvd062BdytH");
+require("dotenv").config();
+
+const app = express();
+app.use(express.json());
+app.use(cors());
+const path = require("path");
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+mongoose.connect(`mongodb://${username}:${password}@ac-fpk4rgg-shard-00-00.t5k4iid.mongodb.net:27017,ac-fpk4rgg-shard-00-01.t5k4iid.mongodb.net:27017,ac-fpk4rgg-shard-00-02.t5k4iid.mongodb.net:27017/blinkit-db?ssl=true&replicaSet=atlas-ef0c30-shard-0&authSource=admin&appName=Cluster0`)
+.then(()=>{
+    console.log("MongoDB connected successfully")
+})
+.catch((error)=>{
+    console.log("Connection error:",error)
+})
+
+app.use("/api/user",router); // http://localhost:3001/api/user/login 
+
+//admin routes
+app.use("/api/admin", adminRouter); // http://localhost:3001/api/admin/product/orders
+
+app.listen(3001, () => {
+  console.log("server is running");
+});
