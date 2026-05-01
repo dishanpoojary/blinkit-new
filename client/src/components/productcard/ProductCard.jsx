@@ -1,7 +1,29 @@
-import React from 'react';
+import React, { useContext, useState } from 'react';
+import { CartContext } from '../../context/CartContext';
 import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
+  const { addToCart } = useContext(CartContext);
+  const [adding, setAdding] = useState(false);
+
+  const handleAddToCart = async () => {
+    if (!product._id) {
+      alert("Product not found");
+      return;
+    }
+
+    setAdding(true);
+    const result = await addToCart(product, 1);
+    
+    if (result.success) {
+      alert(result.message);
+    } else {
+      alert(result.message);
+    }
+
+    setAdding(false);
+  };
+
   return (
     <div className="product-card">
       <div className="product-img-wrapper">
@@ -20,7 +42,13 @@ const ProductCard = ({ product }) => {
             <span className="current-price">₹{product.price}</span>
             {product.oldPrice && <span className="old-price">₹{product.oldPrice}</span>}
           </div>
-          <button className="add-btn">ADD</button>
+          <button 
+            className="add-btn" 
+            onClick={handleAddToCart}
+            disabled={adding}
+          >
+            {adding ? "Adding..." : "ADD"}
+          </button>
         </div>
       </div>
     </div>

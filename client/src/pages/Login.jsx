@@ -13,24 +13,29 @@ const Login = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    try {
-      const res = await axios.post("http://localhost:3001/api/user/login", formData);
-      if (res.data.status === "success" || res.data.token) {
-        localStorage.setItem("userToken", res.data.token);
-        navigate("/home");
-      } else {
-        setError(res.data.message || "Invalid credentials");
-      }
-    } catch (err) {
-      setError(err.response?.data?.message || err.message || "Something went wrong");
-    } finally {
-      setLoading(false);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+  setError("");
+  try {
+    const res = await axios.post("http://localhost:3001/api/user/login", formData);
+    console.log("Login response:", res.data);
+
+    if (res.data.status === "success" && res.data.token) {
+      localStorage.setItem("userToken", res.data.token);
+      localStorage.setItem("userId", res.data.userId || res.data.user?._id);
+      localStorage.setItem("userEmail", formData.email);
+      navigate("/home");  
+    } else {
+      setError(res.data.message || "Invalid credentials");
     }
-  };
+  } catch (err) {
+    setError(err.response?.data?.message || err.message || "Something went wrong");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="login-container">

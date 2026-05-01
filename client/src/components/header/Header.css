@@ -122,3 +122,58 @@
   align-items: flex-start;
   line-height: 1.2;
 }
+
+/* Account Dropdown */
+.account-dropdown {
+  position: absolute;
+  top: 100%;
+  right: -50%;
+  background: white;
+  min-width: 260px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border: 1px solid #eee;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.dropdown-header {
+  padding: 16px;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-header strong {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.dropdown-header span {
+  font-size: 12px;
+  color: #666;
+}
+
+.dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #444;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f3f4f6;
+  color: #0c831f;
+}

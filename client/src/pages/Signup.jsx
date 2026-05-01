@@ -1,84 +1,77 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import {Link} from 'react-router-dom';
-import './Signup.css';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
-function Signup() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState();
+const Login = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit =  (e) => {
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    try{
-        const res = axios.post("http://localhost:3001/api/user/register", { name, email, password });
+    setLoading(true);
+    setError("");
+    try {
+      const res = await axios.post("http://localhost:3001/api/user/login", formData);
+      console.log("Login response:", res.data);
 
-        const data = res.json();
-
-        if(data === "success"){
-            navigate("/login");
-        }
-
+      if (res.data.status === "success" && res.data.token) {
+        localStorage.setItem("userToken", res.data.token);
+        navigate("/home");  
+      } else {
+        setError(res.data.message || "Invalid credentials");
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
     }
-    catch(err){
-        console.log(err);
-    }
-  }
+  };
 
   return (
-    <div className="container">
-      <div className="card">
-        <h2>Register</h2>
-
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label htmlFor="name">Name</label>
-            <input
-              type="text"
-              placeholder="Enter Name"
-              autoComplete="off"
-              name="name"
-              id="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="email">Email</label>
+    <div className="login-container">
+      <div className="login-box">
+        <h2>Login</h2>
+        {error && <div className="error-message">{error}</div>}
+        <form onSubmit={handleSubmit} autoComplete="off">
+          <div className="form-group">
+            <label>Email</label>
             <input
               type="email"
-              placeholder="Enter Email"
-              autoComplete="off"
               name="email"
-              id="email"
-              onChange={(e) => setEmail(e.target.value)}
+              value={formData.email}
+              autoComplete="off"
+              onChange={handleChange}
+              required
             />
           </div>
-
-          <div className="input-group">
-            <label htmlFor="password">Password</label>
+          <div className="form-group">
+            <label>Password</label>
             <input
               type="password"
-              placeholder="Enter Password"
-              autoComplete="off"
               name="password"
-              id="password"
-              onChange={(e) => setPassword(e.target.value)}
+              value={formData.password}
+              autoComplete="new-password"
+              onChange={handleChange}
+              required
             />
           </div>
-
-          <button type="submit">Register</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
         </form>
-        <p className="text">Already have an account?</p>
-
-        <Link to="/login" type="button">
-          Login
-        </Link>
+        <p>
+          Don't have an account? <a href="/signup">Sign up</a>
+        </p>
       </div>
     </div>
   );
-}
+};
 
-export default Signup;
+export default Login;

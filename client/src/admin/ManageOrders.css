@@ -1,0 +1,150 @@
+.admin-orders-container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+}
+
+.admin-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.admin-orders-header h2 {
+  font-size: 28px;
+  color: #1a1a1a;
+  font-weight: 700;
+  margin: 0;
+}
+
+.back-btn {
+  padding: 10px 20px;
+  background: #f8f9fa;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #e9ecef;
+  border-color: #ccc;
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+  border: 1px solid #f0f0f0;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.orders-table th {
+  background-color: #f8f9fa;
+  color: #666;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 16px 20px;
+  border-bottom: 2px solid #edf2f7;
+  white-space: nowrap;
+}
+
+.orders-table td {
+  padding: 20px;
+  border-bottom: 1px solid #edf2f7;
+  color: #333;
+  vertical-align: middle;
+}
+
+.orders-table tbody tr:hover {
+  background-color: #fcfdfd;
+}
+
+.orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.order-id {
+  font-family: monospace;
+  font-size: 15px;
+  color: #0c831f;
+  font-weight: 600;
+}
+
+.customer-email {
+  font-size: 13px;
+  color: #888;
+}
+
+.items-list {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.item-row {
+  margin-bottom: 4px;
+}
+
+.order-total {
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a1a;
+}
+
+.status-select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 100%;
+  max-width: 180px;
+  color: #333;
+}
+
+.status-select:focus {
+  border-color: #0c831f;
+  box-shadow: 0 0 0 2px rgba(12, 131, 31, 0.1);
+}
+
+.status-select.order-placed {
+  border-left: 4px solid #f59e0b;
+}
+
+.status-select.order-confirmed {
+  border-left: 4px solid #3b82f6;
+}
+
+.status-select.packing {
+  border-left: 4px solid #8b5cf6;
+}
+
+.status-select.dispatched {
+  border-left: 4px solid #ec4899;
+}
+
+.status-select.delivered {
+  border-left: 4px solid #10b981;
+}
+
+.no-orders {
+  text-align: center;
+  padding: 40px !important;
+  color: #888;
+  font-size: 16px;
+}
