@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../api/axios";
 import { CartContext } from "../context/CartContext";
 import "./Checkout.css";
 
@@ -74,7 +74,7 @@ const Checkout = () => {
 
       // Create order first
       const orderResponse = await axios.post(
-        "http://localhost:3001/api/order/place",
+        "/api/order/place",
         {
           userId: userId,
           items: cart,

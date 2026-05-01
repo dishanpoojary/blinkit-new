@@ -7,7 +7,7 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
-import axios from "axios";
+import axios from "../api/axios";
 import "./Payment.css";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
@@ -25,7 +25,7 @@ const CheckoutForm = ({ orderId, amount, onSuccess }) => {
     const createPaymentIntent = async () => {
       try {
         const response = await axios.post(
-          "http://localhost:3001/api/payment/create-payment-intent",
+          "/api/payment/create-payment-intent",
           {
             amount: amount,
             orderId: orderId,
@@ -72,7 +72,7 @@ const CheckoutForm = ({ orderId, amount, onSuccess }) => {
         // Confirm payment on backend
         try {
           const confirmResponse = await axios.post(
-            "http://localhost:3001/api/payment/confirm-payment",
+            "/api/payment/confirm-payment",
             {
               orderId: orderId,
               paymentIntentId: paymentIntent.id,
@@ -146,7 +146,7 @@ export default function PaymentPage() {
     const fetchOrder = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3001/api/order/details/${orderId}`
+          `/api/order/details/${orderId}`
         );
         setOrderDetails(response.data.order);
         setLoading(false);

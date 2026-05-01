@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./ManageUsers.css";
 import { useNavigate } from "react-router-dom";
+import axiosInstance from "../api/axios";
 
 function ManageUsers() {
     const [users, setUsers] = useState([]);
@@ -21,9 +22,9 @@ function ManageUsers() {
         setLoading(true);   
             setError("");
         try {
-            const res = await fetch("http://localhost:3001/api/user/all");
+            const res = await axiosInstance.get("/api/user/all");
             if (!res.ok) throw new Error("Failed to fetch users");
-            const data = await res.json();
+            const data = res.data;
             setUsers(data.users || []);
         } catch (err) {
             setError("Unable to load users.");

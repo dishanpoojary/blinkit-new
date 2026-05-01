@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ViewProduct.css";
-import axios from "axios";
+import axiosInstance, { API_URL } from "../api/axios";
 
 function ViewProduct() {
   const [products, setProducts] = useState([]);
@@ -15,7 +15,7 @@ function ViewProduct() {
       try {
         setLoading(true);
         setError("");
-        const res = await axios.get("http://localhost:3001/api/admin/products");
+        const res = await axiosInstance.get("/api/admin/products");
         setProducts(res.data.products || []);
 
         if (res) {
@@ -65,7 +65,7 @@ function ViewProduct() {
     if (!window.confirm("Delete this product?")) return;
     try {
       setDeletingId(id);
-      const res = await fetch(`http://localhost:3001/api/admin/product/${id}`, {  method: "DELETE",});
+      const res = await axiosInstance.delete(`/api/admin/product/${id}`);
       if (!res.ok) {
         let message = "Failed to delete";
         try {
@@ -105,7 +105,7 @@ function ViewProduct() {
             const busy = deletingId === id;
             const imageSrc =
               product.imageUrl && product.imageUrl.startsWith("/uploads")
-                ? `http://localhost:3001${product.imageUrl}`
+                ? `${API_URL}${product.imageUrl}`
                 : product.imageUrl || "";
             return (
               <tr key={id}>

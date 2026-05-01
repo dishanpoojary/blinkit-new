@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import axios from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
@@ -18,7 +18,7 @@ const handleSubmit = async (e) => {
   setLoading(true);
   setError("");
   try {
-    const res = await axios.post("http://localhost:3001/api/user/login", formData);
+    const res = await axios.post("/api/user/login", formData);
     console.log("Login response:", res.data);
 
     if (res.data.status === "success" && res.data.token) {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../api/axios";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 
@@ -18,7 +18,7 @@ const Home = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get("http://localhost:3001/api/admin/products");
+        const response = await axios.get("/api/admin/products");
         if (response.data?.status === "success") {
           setProducts(response.data.products);
         }

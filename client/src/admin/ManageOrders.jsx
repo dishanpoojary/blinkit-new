@@ -1,6 +1,6 @@
 import "./ManageOrders.css"
 import { useState, useEffect } from "react";
-import axios from "axios";
+import axiosInstance from "../api/axios";
 import { useNavigate } from "react-router-dom";
 
 function ManageOrders() {
@@ -9,7 +9,7 @@ function ManageOrders() {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("http://localhost:3001/api/admin/orders");
+      const res = await axiosInstance.get("/api/admin/orders");
       if (res.data.status === "success") {
         setOrders(res.data.orders);
       }
@@ -24,7 +24,7 @@ function ManageOrders() {
 
   const onStatusChange = async (id, newStatus) => {
     try {
-      const res = await axios.put(`http://localhost:3001/api/admin/orders/${id}`, { status: newStatus });
+      const res = await axiosInstance.put(`/api/admin/orders/${id}`, { status: newStatus });
       if (res.data.status === "success") {
         fetchOrders();
       }

@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../api/axios";
 import "./Orders.css";
 
 const Orders = () => {
@@ -22,7 +22,7 @@ const Orders = () => {
   const fetchOrders = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:3001/api/order/user/${userId}`
+        `/api/order/user/${userId}`
       );
       if (response.data.status === "success") {
         setOrders(response.data.orders);

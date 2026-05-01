@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import axios from "axios";
+import axios from "../api/axios";
 import Header from "../components/header/Header";
 import ProductCard from "../components/productcard/ProductCard";
 import "./Search.css";
@@ -22,7 +22,7 @@ const Search = () => {
       
       try {
         setLoading(true);
-        const res = await axios.get(`http://localhost:3001/api/admin/products?search=${encodeURIComponent(query)}`);
+        const res = await axios.get(`/api/admin/products?search=${encodeURIComponent(query)}`);
         if (res.data.status === "success") {
           setProducts(res.data.products);
         }

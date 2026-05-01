@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
+import axiosInstance from "../api/axios";
 import "./AddProduct.css";
 
 function AddProduct() {
@@ -65,14 +65,14 @@ function AddProduct() {
       };
 
       if (product) {
-        await axios.put(
-          `http://localhost:3001/api/admin/products/${product._id}`,
+        await axiosInstance.put(
+          `/api/admin/products/${product._id}`,
           data,
           axiosConfig
         );
         alert("Product updated successfully");
       } else {
-        await axios.post("http://localhost:3001/api/admin/product", data, axiosConfig);
+        await axiosInstance.post("/api/admin/product", data, axiosConfig);
         alert("Product added successfully");
       }
       navigate("/viewproduct");

@@ -16,13 +16,17 @@ app.use(cors());
 const path = require("path");
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-mongoose.connect(`mongodb://${username}:${password}@ac-fpk4rgg-shard-00-00.t5k4iid.mongodb.net:27017,ac-fpk4rgg-shard-00-01.t5k4iid.mongodb.net:27017,ac-fpk4rgg-shard-00-02.t5k4iid.mongodb.net:27017/blinkit-db?ssl=true&replicaSet=atlas-ef0c30-shard-0&authSource=admin&appName=Cluster0`)
-.then(()=>{
-    console.log("MongoDB connected successfully")
-})
-.catch((error)=>{
-    console.log("Connection error:",error)
-})
+const fallbackMongoUrl = `mongodb://${username}:${password}@ac-fpk4rgg-shard-00-00.t5k4iid.mongodb.net:27017,ac-fpk4rgg-shard-00-01.t5k4iid.mongodb.net:27017,ac-fpk4rgg-shard-00-02.t5k4iid.mongodb.net:27017/blinkit-db?ssl=true&replicaSet=atlas-ef0c30-shard-0&authSource=admin&appName=Cluster0`;
+const envMongoUrl = process.env.MONGO_URL;
+const mongoUrl = envMongoUrl && !envMongoUrl.includes("<db_password>") ? envMongoUrl : fallbackMongoUrl;
+
+mongoose.connect(mongoUrl)
+  .then(() => {
+    console.log("MongoDB connected successfully");
+  })
+  .catch((error) => {
+    console.log("Connection error:", error);
+  });
 
 app.use("/api/user",router); // http://localhost:3001/api/user/login 
 
@@ -35,6 +39,6 @@ app.use("/api/order", orderRouter); // http://localhost:3001/api/order/place
 // payment routes
 app.use("/api/payment", paymentRouter); // http://localhost:3001/api/payment/create-payment-intent
 
-app.listen(3001, () => {
+app.listen(process.env.PORT || 3001, () => {
   console.log("server is running");
 });

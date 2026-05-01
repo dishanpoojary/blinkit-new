@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../api/axios";
 
 export const CartContext = createContext();
 
@@ -134,17 +134,12 @@ export const CartProvider = ({ children }) => {
 
     try {
       setLoading(true);
-     const res = await axios.post("http://localhost:3001/api/order/place", {
-  user: currentUserId,   
-  items: cart.map(item => ({
-    product: item._id,
-    quantity: item.quantity,
-    price: item.price
-  })),
-  total: getTotalPrice(),
-  paymentMethod,
-});
-
+      const res = await axios.post('/api/order', {
+        userId: currentUserId,
+        items: cart,
+        total: getTotalPrice(),
+        paymentMethod,
+      });
 
       if (res.data.status === "success") {
         clearCart();
@@ -173,7 +168,7 @@ export const CartProvider = ({ children }) => {
 
     try {
       const res = await axios.get(
-        `http://localhost:3001/api/order/user/${currentUserId}`
+        `/api/order/user/${currentUserId}`
       );
       if (res.data.status === "success") {
         return { success: true, orders: res.data.orders };
