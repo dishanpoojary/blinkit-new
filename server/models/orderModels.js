@@ -1,60 +1,29 @@
-
-const mongoose = require("mongoose");
+const mongoose = require("mongoose")
 const orderSchema = new mongoose.Schema({
-    user:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "users",
-        required: true      
-    },
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true      
+  },
 
-    products: {
+  items: [
+    {
+      product: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Products",
-        required: true,
-    },
-    items: [
-        {
-            product: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: "Products",
-                required: true
-            },
-            quantity: {
-                type: Number,
-                required: true
-            },
-            price: {
-                type: Number,
-                required: true
-            }
-        }
-    ],
+        required: true
+      },
+      name: { type: String, required: true },
+      quantity: { type: Number, required: true },
+      price: { type: Number, required: true }
+    }
+  ],
 
-    total: {
-      type: Number,
-      required: true,
-    },
+  total: { type: Number, required: true },
+  paymentMethod: { type: String, enum: ["COD", "online"], default: "COD" },
+  paymentStatus: { type: String, enum: ["Pending", "Paid", "Failed"], default: "Pending" },
+  paymentIntentId: { type: String, default: null },
+  status: { type: String, enum: ["order placed", "order confirmed", "packing", "dispatched", "delivered"], default: "order placed" }
+}, { timestamps: true });
 
-    paymentMethod: {
-      type: String,
-      enum: ["COD", "online"],
-      default: "COD",
-    },
-
-    status: {
-      type: String,
-      enum: [
-        "placed",
-        "accepted",
-        "out-for-delivery",
-        "delivered",
-        "cancelled",
-      ],
-      default: "placed",
-    },
-  },
-  { timestamps: true }
-);
-
-const Order = mongoose.model("Order", orderSchema);
-module.exports = Order;
+module.exports = mongoose.model("Order", orderSchema);

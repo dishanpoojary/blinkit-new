@@ -1,26 +1,32 @@
-const mongoose = require("mongoose")
+// const mongoose = require("mongoose");
 
-const CartSchema = new mongoose.Schema({
-    name : {
-        type : String,
-        required : true 
-    },
-    price : {
-        type : Number,
-        required : true 
-    },
-    category : {
-        type : String,
-        required : true
-    },
-    description : {
-        type : String,
-        required : true
-    },
-    image : {
-        type : String
-    }
-})
+// const CartSchema = new mongoose.Schema(
+//   {
+//     userId: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "User",
+//       required: true,
+//     },
+//     items: [
+//       {
+//         productId: {
+//           type: mongoose.Schema.Types.ObjectId,
+//           ref: "Products",
+//           required: true,
+//         },
+//         name: String,
+//         price: Number,
+//         image: String,
+//         quantity: {
+//           type: Number,
+//           default: 1,
+//           min: 1,
+//         },
+//       },
+//     ],
+//   },
+//   { timestamps: true }
+// );
 
-const Product = mongoose.model("Products", ProductSchema)
-module.exports = Product
+// const Cart = mongoose.model("Cart", CartSchema);
+// module.exports = Cart;

@@ -1,7 +1,8 @@
 const mongoose = require("mongoose");
 const Product = require("../models/productModels");
 const Order = require("../models/orderModels");
-
+const User = require("../models/User");
+const { sendEmail } = require("../utils/emailService");
 const addProduct = async (req, res) => {
   const { name, price, category, description } = req.body;
   const image = req.file ? (req.file.path.startsWith('http') ? req.file.path : `http://localhost:3001/uploads/${req.file.filename}`) : req.body.image;
@@ -27,7 +28,17 @@ const addProduct = async (req, res) => {
 
 const getProducts = async (req, res) => {
   try{
-    const products = await Product.find();
+    const { search } = req.query;
+    let query = {};
+    if (search) {
+      query = {
+        $or: [
+          { name: { $regex: search, $options: "i" } },
+          { category: { $regex: search, $options: "i" } }
+        ]
+      };
+    }
+    const products = await Product.find(query);
     res.json({
       status:"success",
       products:products
@@ -158,7 +169,7 @@ const getUserOrders = async (req, res) => {
 // GET ALL ORDERS
 const getOrders = async (req, res) => {
   try {
-    const orders = await Order.find().sort({ createdAt: -1 });
+    const orders = await Order.find().populate("user", "name email").sort({ createdAt: -1 });
 
     res.json({
       status: "success",
@@ -182,12 +193,20 @@ const updateOrderStatus = async (req, res) => {
       id,
       { status },
       { new: true }
-    );
+    ).populate("user", "name email");
 
     if (!order) {
       return res.status(404).json({
         status: "error",
         message: "Order not found",
+      });
+    }
+
+    if (order.user && order.user.email) {
+      await sendEmail({
+        to: order.user.email,
+        subject: `Order Status Updated: ${status} - Blinkit`,
+        html: `<h2>Hello, ${order.user.name || "Customer"}!</h2><p>Your order (ID: ${order._id}) status has been updated to: <strong>${status}</strong>.</p><p>Thank you for shopping with us!</p>`
       });
     }
 
