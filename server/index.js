@@ -39,6 +39,21 @@ app.use("/api/order", orderRouter); // http://localhost:3001/api/order/place
 // payment routes
 app.use("/api/payment", paymentRouter); // http://localhost:3001/api/payment/create-payment-intent
 
+// Root route for API info
+app.get("/", (req, res) => {
+  res.json({
+    message: "Blinkit Clone API Server",
+    status: "running",
+    version: "1.0.0",
+    endpoints: {
+      user: "/api/user",
+      admin: "/api/admin", 
+      order: "/api/order",
+      payment: "/api/payment"
+    }
+  });
+});
+
 app.listen(process.env.PORT || 3001, () => {
   console.log("server is running");
 });
